@@ -1,11 +1,11 @@
 from django.contrib import admin
 from django.urls import path
+from news.views import home,articoloDetailView,listaArticoli
 
-from news.views import home,articoloDetailView
-
+app_name="news"
 urlpatterns=[
-path('admin/', admin.site.urls),
-path("", home, name="homeview"),
-path("articoli/<int:pk>",articoloDetailView, name="articolo_detail")
 
+path("articoli/<int:pk>",articoloDetailView, name="articolo_detail"),
+path("lista_articoli_giornalista/",listaArticoli,name="lista_articoli_giornalista"),
+path("lista_articoli/<int:pk>",listaArticoli,name="lista_articoli")
 ]
