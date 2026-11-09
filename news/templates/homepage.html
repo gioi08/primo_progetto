@@ -2,7 +2,7 @@
 {%block title%}
 Articoli e Giornalisti
 {%endblock title%}
-{block content%}
+{%block content%}
 <h4>Articoli :</h4>
 {% for articolo in articoli %}
 <p><strong>Titolo: </strong>{{ articolo.titolo }}</p>
@@ -10,7 +10,7 @@ Articoli e Giornalisti
 <p><strong>Autore: </strong>{{ articolo.giornalista }}</p>
 <hr>
 {% endfor %}
-<h4>Giornalisti :< /h4>
+<h4>Giornalisti :</h4>
 {% for giornalista in giornalisti %}
 <p><strong>Nome: </strong>{{ giornalista.nome }}</p>
 <p><strong>Cognome: </strong>{{ giornalista.cognome }}</p>

@@ -49,3 +49,22 @@ def listaArticoli(request,pk=None):
     }
     return render(request, 'lista_articoli.html',context)
 
+def queryBase(request):
+    #1. Tutti gli articoli scritti da giornalisti di un certo cognome
+    articoli_cognome=Articolo.objects.filter(giornalista__cognome='Rossi')
+    #2. Totale
+    numero_totale_articoli=Articolo.objects.count()
+
+    #3. Contare il numero di articoli scritti da un giornalista specifico:
+    giornalista_1=Giornalista.objects.get(id=1)
+    numero_articoli_giornalista_1=Articolo.objects.filter(visualizzazioni=0)
+
+    #4. ordinare gli articoli per numero di visualizzazioni in ordine decrescente:
+    articoli_ordinati=Articolo.objects.order_by('-visualizzazioni')
+
+    #5. tutti gli articoli che non hanno visualizzazioni
+    articoli_senza_visualizzazioni=Articolo.objects.filter(visualizzazioni=0)
+
+    #6. articolo più visualizzato
+    articolo_piu_visualizzato=Articolo.object.order_by('-visualizzazioni').first()
+
