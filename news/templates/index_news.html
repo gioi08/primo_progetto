@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index news</title>
+</head>
+<body>
+    {% extends "base.html"%}
+
+    {%block content%}
+        <ol>
+            <li><a href="{%url 'primo_progetto:index_root'%}">index root</a></li>
+            <li><a href="{%url 'news:homepage'%}">home news</a></li>
+            <li><a href="{%url 'news:lista_articoli'%}">articoli</a></li>
+            <li><a href="{%url 'news:query'%}">query varie</a></li>
+        </ol>
+    {%endblock content%}
+</body>
+</html>

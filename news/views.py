@@ -67,7 +67,7 @@ def queryBase(request):
     articoli_senza_visualizzazioni=Articolo.objects.filter(visualizzazioni=0)
 
     #6. articolo più visualizzato
-    articolo_piu_visualizzato=Articolo.object.order_by('-visualizzazioni').first()
+    articolo_piu_visualizzato=Articolo.objects.order_by('-visualizzazioni').first()
 
     #7. tutti i giornalisti nati dopo una certa data
     giornalisti_data=Giornalista.objects.filter(anno_di_nascita__gt=datetime.date(1990,1,1))
@@ -108,7 +108,7 @@ def queryBase(request):
     visualizzazioni=50
     #Per mettere in AND le condizioni separarle con ls virgola
     #18. ...scrivi quali articoli vengono selezionati
-    articoli_con_and=Articolo.objects.filter(giornalista_anno_di_nascita__gt=data, visualizzazioni__gte=visualizzazioni)
+    articoli_con_and=Articolo.objects.filter(giornalista__anno_di_nascita__gt=data, visualizzazioni__gte=visualizzazioni)
     #Per mettere in OR le condizioni utilizzare l'operatore Q
     
     #19. ...scrivi quali articoli vengono selezionati
@@ -140,3 +140,9 @@ def queryBase(request):
         'articoli_con_or':articoli_con_or,
         'articoli_con_not':articoli_con_not
     }
+    return render(request, "query.html", context)
+
+def giornalistaDetailView(request, pk):
+    giornalista=get_object_or_404(Giornalista, pk=pk)
+    context={"giornalista":giornalista}
+    return render(request, "giornalista_detail.html", context)

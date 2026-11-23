@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ giornalista.nome }}
+{{ giornalista.cognome}}
+{% endblock title %}
+
+{% block content %}
+<p>Dettagli del giornalsta</p>
+<p>{{giornalista.nome}}
+{{giornalista.cognome}}</p>
+<p>nato il {{giornalista.anno_di_nascita}}</p>
+<p>tutti i suoi articoli e visualizzaziono</p>
+<ul>
+    {%for a in giornalista.articoli%}
+        <li>Titolo:<a href=news:articolo_detail/{{a.pk}}>{{a.titolo}}</a>-n.{{a.visualizzazioni}}</li>
+    {%endfor%}
+</ul>
+{% endblock content %}
