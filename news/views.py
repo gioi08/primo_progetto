@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 import datetime
-
+from django.db.models import Q
 from .models import Articolo, Giornalista
 
 # Create your views here.
@@ -97,6 +97,26 @@ def queryBase(request):
     #15. tutti gli articoli che contengono una certa parola nel titolo
     articoli_parola=Articolo.objects.filter(titolo__icontains='importante')
 
+    #16. articoli pubblicati in un certo mese di un anno specifico
+    articoli_mese_anno=Articolo.objects.filter(data__month=1, data__year=2023)
+
+    #17. Giornalisti con almeno un articolo con più di 100 visualizzazioni
+    giornalisti_con_articoli_popolari=Giornalista.objects.filter(articoli__visualizzazioni__gte=100).distinct()
+
+    #UTILIZZO DI PIU' CONDIZIONI DI SELEZIONE
+    data=datetime.date(1990,1,1)
+    visualizzazioni=50
+    #Per mettere in AND le condizioni separarle con ls virgola
+    #18. ...scrivi quali articoli vengono selezionati
+    articoli_con_and=Articolo.objects.filter(giornalista_anno_di_nascita__gt=data, visualizzazioni__gte=visualizzazioni)
+    #Per mettere in OR le condizioni utilizzare l'operatore Q
+    
+    #19. ...scrivi quali articoli vengono selezionati
+    articoli_con_or=Articolo.objects.filter(Q(giornalista__anno_di_nascita__gt=data) | Q(visualizzazioni__lte=visualizzazioni))
+    #Per il NOT (~) utilizzare l'operatore Q
+    #20. ...scrivi quali articoli vengono selezionati
+    articoli_con_not=Articolo.objects.filter(giornalista__anno_di_nascita__lt=data)
+
     #creare il dizionario context
     context={
         'articoli_cognome':articoli_cognome,
@@ -113,5 +133,10 @@ def queryBase(request):
         'giornalista_anziano':giornalista_anziano,
         'ultimi':ultimi,
         'articoli_minime_visualizzazioni':articoli_minime_visualizzazioni,
-        'articoli_parola':articoli_parola
+        'articoli_parola':articoli_parola,
+        'articoli_mese_anno':articoli_mese_anno,
+        'giornalisti_con_articoli_popolari':giornalisti_con_articoli_popolari,
+        'articoli_con_and':articoli_con_and,
+        'articoli_con_or':articoli_con_or,
+        'articoli_con_not':articoli_con_not
     }
