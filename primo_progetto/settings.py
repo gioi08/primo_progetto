@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'seconda_app',
     'news',
     'prova_pratica_1_B',
+    'forms_app'
 ]
 
 MIDDLEWARE = [
@@ -59,7 +60,7 @@ ROOT_URLCONF = 'primo_progetto.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS':[os.path.join(BASE_DIR, 'prima_app/templates/prima_app'), os.path.join(BASE_DIR, 'primo_progetto/templates'), os.path.join(BASE_DIR, 'seconda_app/templates/seconda_app'), os.path.join(BASE_DIR, 'news/templates/news'), os.path.join(BASE_DIR, 'prova_pratica_1_B/templates/prova_pratica_1_B')],
+        'DIRS':[os.path.join(BASE_DIR, 'prima_app/templates/prima_app'), os.path.join(BASE_DIR, 'primo_progetto/templates'), os.path.join(BASE_DIR, 'seconda_app/templates/seconda_app'), os.path.join(BASE_DIR, 'news/templates/news'), os.path.join(BASE_DIR, 'prova_pratica_1_B/templates/prova_pratica_1_B'), os.path.join(BASE_DIR,"forms_app/templates/forms_app")],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
