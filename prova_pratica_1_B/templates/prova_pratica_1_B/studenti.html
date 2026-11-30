@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Studenti{% endblock title %}
+
+{% block content %}
+    <h1>Studenti</h1>
+    <table class="table table-striped">
+        <caption>Elenco di esempio: sostituisci i dati con quelli reali.</caption>
+        <thead>
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Cognome</th>
+                <th scope="col">Classe</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for studente in studenti %}
+                <tr>
+                    <td>{{ studente.nome }}</td>
+                    <td>{{ studente.cognome }}</td>
+                    <td>{{ studente.classe }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

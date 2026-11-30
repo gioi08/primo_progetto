@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Numeri pari e dispari{% endblock title %}
+
+{% block content %}
+    <h1>Numeri generati</h1>
+    <ul>
+        {% for numero in lista %}
+            <li>{{ numero }}</li>
+        {% endfor %}
+    </ul>
+    <p>Numeri pari: {{ contpar }}</p>
+    <p>Numeri dispari: {{ contdisp }}</p>
+{% endblock content %}
