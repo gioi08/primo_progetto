@@ -47,6 +47,8 @@
           Seconda app
         </a>
         <div class="dropdown-menu" aria-labelledby="dropdownSecondaApp">
+          <a class="dropdown-item" href="{% url 'seconda_app:index' %}">index</a>
+          <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="{% url 'seconda_app:es_if' %}">es_if</a>
           <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="{% url 'seconda_app:if_else_elif' %}">if_else_elif</a>
@@ -61,6 +63,8 @@
           News
         </a>
         <div class="dropdown-menu" aria-labelledby="dropdownNews">
+          <a class="dropdown-item" href="{% url 'news:index_news' %}">index news</a>
+          <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="{% url 'news:home' %}">home news</a>
           <div class="dropdown-divider"></div>
           <a class="dropdown-item" href="{% url 'news:lista_articoli'%}">articoli</a>

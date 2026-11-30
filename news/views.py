@@ -1,5 +1,4 @@
 from django.shortcuts import get_object_or_404, render
-from django.http import HttpResponse
 import datetime
 from django.db.models import Q
 from .models import Articolo, Giornalista
@@ -23,32 +22,30 @@ from .models import Articolo, Giornalista
 #    return HttpResponse("<h1>"+response+"</h1>")
 
 def home(request):
-    a=""
-    g=""
-    for art in Articolo.objects.all():
-        a+=(art.titolo+"<br>")
+    context = {
+        "articoli": Articolo.objects.all(),
+        "giornalisti": Giornalista.objects.all(),
+    }
+    return render(request, "news/homepage.html", context)
 
-    for gio in Giornalista.objects.all():
-        g+=(gio.nome+"<br>")
-
-    response="Articoli:<br>" + a +"<br>Giornalisti:<br>"+g
-    return HttpResponse("<h1>"+response+"</h1>")
+def index_news(request):
+    return render(request, "news/index_news.html")
 
 def articoloDetailView(request,pk):
     #articolo=Articolo.objects.get(pk=pk)
     articolo=get_object_or_404(Articolo,pk=pk)
     context={"articolo":articolo}
-    return render(request,"articolo_detail.html",context)
+    return render(request,"news/articolo_detail.html",context)
 
 def listaArticoli(request,pk=None):
     if pk==None:
-        articoli=Articolo.objects.all(giornalista_id=pk)
+        articoli=Articolo.objects.all()
     else:
-        articoli=Articolo.objects.filter(giornalista_id=pk)
+        articoli=Articolo.objects.filter(id=pk)
     context={
         'articoli':articoli
     }
-    return render(request, 'lista_articoli.html',context)
+    return render(request, 'news/lista_articoli.html',context)
 
 def queryBase(request):
     #1. Tutti gli articoli scritti da giornalisti di un certo cognome
@@ -57,7 +54,7 @@ def queryBase(request):
     numero_totale_articoli=Articolo.objects.count()
 
     #3. Contare il numero di articoli scritti da un giornalista specifico:
-    giornalista_1=Giornalista.objects.get(id=1)
+    giornalista_1=Giornalista.objects.get(id=2)
     numero_articoli_giornalista_1=Articolo.objects.filter(visualizzazioni=0)
 
     #4. ordinare gli articoli per numero di visualizzazioni in ordine decrescente:
@@ -140,9 +137,9 @@ def queryBase(request):
         'articoli_con_or':articoli_con_or,
         'articoli_con_not':articoli_con_not
     }
-    return render(request, "query.html", context)
+    return render(request, "news/query.html", context)
 
 def giornalistaDetailView(request, pk):
     giornalista=get_object_or_404(Giornalista, pk=pk)
     context={"giornalista":giornalista}
-    return render(request, "giornalista_detail.html", context)
+    return render(request, "news/giornalista_detail.html", context)
